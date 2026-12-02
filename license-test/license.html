@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- QuietOS thank-you page (draft v0.2). Stripe Checkout success URL: https://deanwaylabs.com/license.html?session_id={CHECKOUT_SESSION_ID} -->
+<html lang="en"><head><meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=6d724550-5d95-48c3-b799-36a536c55bcc
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your QuietOS license</title></head>
+<body style="font-family:system-ui;max-width:640px;margin:3rem auto;padding:0 1rem">
+<h1>Thank you for choosing QuietOS</h1>
+<p id="msg">Getting your license key...</p>
+<textarea id="key" readonly rows="5" style="width:100%;display:none"></textarea>
+<button id="copy" style="display:none">Copy key</button>
+<p>Paste it into QuietOS under License. Renewals reach QuietOS on their own; you won't need a new key each month. Save this key somewhere safe.</p>
+<script>
+const sid = new URLSearchParams(location.search).get("session_id");
+const msg = document.getElementById("msg"), box = document.getElementById("key"), btn = document.getElementById("copy");
+let tries = 0;
+async function claim() {
+  const r = await fetch("/api/license/claim?session_id=" + encodeURIComponent(sid || ""));
+  const j = await r.json().catch(() => ({}));
+  if (j.status === "ok") { msg.textContent = "Your license key:"; box.value = j.key; box.style.display = btn.style.display = "block"; return; }
+  if (j.status === "pending" && ++tries < 20) { setTimeout(claim, 3000); return; }
+  msg.textContent = "We couldn't load your key yet. Reload this page in a minute, or contact DeanWay Labs and we'll send it.";
+}
+btn.onclick = () => navigator.clipboard.writeText(box.value);
+claim();
+</script></body></html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="6d724550-5d95-48c3-b799-36a536c55bcc" data-app-host="app.netlify.com" data-account-tier="free"></script>

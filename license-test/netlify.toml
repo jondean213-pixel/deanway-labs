@@ -1,0 +1,3 @@
+# Merge into deanwaylabs.com's existing netlify.toml (draft v0.2). Functions live in netlify/functions (Netlify's default).
+[functions]
+  node_bundler = "esbuild"
