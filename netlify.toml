@@ -1,2 +1,18 @@
 [build]
   functions = "netlify/functions"
+
+# License API rewrites: /api/license/* -> the license functions.
+[[redirects]]
+  from = "/api/license/stripe-webhook"
+  to = "/.netlify/functions/stripe-webhook"
+  status = 200
+
+[[redirects]]
+  from = "/api/license/claim"
+  to = "/.netlify/functions/license-claim"
+  status = 200
+
+[[redirects]]
+  from = "/api/license/refresh"
+  to = "/.netlify/functions/license-refresh"
+  status = 200

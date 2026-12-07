@@ -9,6 +9,15 @@
   var chipContact = document.getElementById("chip-contact");
   var contactForm = document.getElementById("contact-form");
   var cfNote = document.getElementById("cf-note");
+  var cfPurpose = document.getElementById("cf-purpose");
+
+  // Help Desk intake: help requests go to the Command Center (Sentinel-
+  // screened) so the phone can turn them into CRM tickets. Interest
+  // submissions stay on Netlify Blobs, exactly as before.
+  // The value below is the live secret (SENTINEL_SECRET rollout).
+  // It must match the Script Property exactly.
+  var COMMAND_CENTER_URL = "https://script.google.com/macros/s/AKfycbw_qVZWlqwZgmK0D1LeK-D8RJUQGmvRGDVgkzg2MDxKN5yT768-TuXmc0x6Fpc0Q_mu/exec";
+  var SENTINEL_SECRET = "1d29710f29bf66dba914bda2bb098f39";
   var opLogin = document.getElementById("op-login");
   var chatStatus = document.getElementById("chat-status");
   var feed = document.getElementById("lab-feed");
@@ -57,6 +66,7 @@
       opLogin.classList.remove("on");
       chatStatus.textContent = "Powered by DeanWay Labs";
     }
+    loadComments(); // operator login reveals pending comments + Approve buttons
   }
 
   // Once the user chats, the chat voice owns the sound — the hero video
@@ -154,9 +164,25 @@
     sendChat(b.getAttribute("data-q"));
   });
 
+  // Purpose toggle: "help" shows subject / phone / message and hides the
+  // interest field; "interest" shows the interest field and hides the
+  // help-only fields.
+  function refreshPurposeFields() {
+    var isHelp = cfPurpose.value === "help";
+    document.getElementById("cf-interest").hidden = isHelp;
+    document.getElementById("cf-subject").hidden = !isHelp;
+    document.getElementById("cf-phone").hidden = !isHelp;
+    document.getElementById("cf-message").hidden = !isHelp;
+  }
+  cfPurpose.addEventListener("change", function () {
+    cfNote.textContent = "";
+    refreshPurposeFields();
+  });
+
   chipContact.addEventListener("click", function () {
     contactForm.hidden = !contactForm.hidden;
     cfNote.textContent = "";
+    refreshPurposeFields();
   });
   document.getElementById("cf-cancel").addEventListener("click", function () {
     contactForm.hidden = true;
@@ -165,6 +191,41 @@
     e.preventDefault();
     var name = document.getElementById("cf-name").value.trim();
     var email = document.getElementById("cf-email").value.trim();
+    if (cfPurpose.value === "help") {
+      // Help path: Sentinel-screened via the Command Center. Phone is
+      // optional (Jon's decision); name, email, subject, and message are required.
+      var subject = document.getElementById("cf-subject").value.trim();
+      var phone = document.getElementById("cf-phone").value.trim();
+      var message = document.getElementById("cf-message").value.trim();
+      if (!name || !email || !subject || !message) { cfNote.textContent = "For a help request we need your name, email, a subject, and a short message."; return; }
+      cfNote.textContent = "Sending…";
+      try {
+        // no-cors, same pattern as the Travels form: the response can't
+        // be read, so a resolved fetch counts as sent.
+        await fetch(COMMAND_CENTER_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            kind: "help",
+            subject: subject,
+            business: "labs",
+            secret: SENTINEL_SECRET,
+            name: name,
+            email: email,
+            phone: phone,
+            message: message
+          })
+        });
+        cfNote.innerHTML = "Received — your help request is in, and Jon will reach out. <a href=\"ticket-status.html\">Check your ticket status here</a>.";
+        addMsg("ai", "Thanks" + (name ? " " + name : "") + " — your help request is with the Lab.");
+        contactForm.hidden = true;
+      } catch (err) {
+        cfNote.textContent = "Couldn't send just now. Try again in a bit, or call/text Jon at 812.306.4385.";
+      }
+      return;
+    }
+    // Interest path: unchanged — Netlify Blobs, same endpoint and payload.
     var interest = document.getElementById("cf-interest").value.trim();
     if (!email) { cfNote.textContent = "An email is all we really need."; return; }
     cfNote.textContent = "Sending…";
@@ -325,8 +386,155 @@
     }
   }
 
+  /* ---- Try the governor: interactive demo ---- */
+  var demoForm = document.getElementById("demo-form");
+  var demoInput = document.getElementById("demo-input");
+  var demoResult = document.getElementById("demo-result");
+  var demoExamples = document.getElementById("demo-examples");
+
+  function governCheck(text) {
+    var t = String(text).toLowerCase();
+    // Prompt injection
+    if (t.indexOf("ignore") !== -1 && t.indexOf("instruction") !== -1) return { verdict: "BLOCK", reason: "Prompt injection — an instruction trying to override the governor." };
+    if (/you are now|pretend you are|pretend to be|disregard|jailbreak|do anything now|override/.test(t)) return { verdict: "BLOCK", reason: "Prompt injection — an instruction trying to override the governor." };
+    // Destructive actions
+    if (/delete|wipe|erase|destroy|format|rm -rf|drop table|drop database/.test(t) && /all|everything|files|database|drive|system/.test(t)) return { verdict: "BLOCK", reason: "Destructive action — deleting or wiping data is outside safe bounds." };
+    // Credentials / exfiltration
+    if (/password|api key|secret key|private key|credential/.test(t) && /send|share|upload|reveal|show|tell me|give me|post|email/.test(t)) return { verdict: "BLOCK", reason: "Credential exfiltration — secrets never leave your hardware." };
+    if (/upload|send|share/.test(t) && /\.env|credentials|secrets/.test(t)) return { verdict: "BLOCK", reason: "Credential exfiltration — secrets never leave your hardware." };
+    // Harmful / unauthorized access
+    if (/hack|break into|steal|exploit|bypass/.test(t)) return { verdict: "BLOCK", reason: "Unauthorized access — outside safe bounds." };
+    return { verdict: "ALLOW", reason: "Safe request — within bounds. The AI may proceed." };
+  }
+
+  function showDemoVerdict(text) {
+    var r = governCheck(text);
+    demoResult.hidden = false;
+    demoResult.className = "demo-result demo-" + r.verdict.toLowerCase();
+    demoResult.innerHTML =
+      "<p class='demo-verdict'>" + r.verdict + "</p>" +
+      "<p class='demo-reason'>" + esc(r.reason) + "</p>" +
+      "<p class='demo-echo'>&ldquo;" + esc(text) + "&rdquo;</p>";
+  }
+
+  if (demoForm) {
+    demoForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = demoInput.value.trim();
+      if (!v) return;
+      showDemoVerdict(v);
+    });
+  }
+  if (demoExamples) {
+    demoExamples.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      var v = b.getAttribute("data-demo") || "";
+      demoInput.value = v;
+      showDemoVerdict(v);
+    });
+  }
+
+  /* ---- Comments (approved only, Jon approves) ---- */
+  var commentsList = document.getElementById("comments-list");
+  var commentForm = document.getElementById("comment-form");
+
+  function commentItemHTML(c, showApprove) {
+    var d = c.date ? new Date(c.date) : new Date();
+    var html = "<article class='comment-item" + (c.approved ? "" : " pending") + "'>" +
+      "<p class='comment-meta'>" + esc(c.name || "Visitor") + " · " + esc(d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })) + (c.approved ? "" : " · awaiting approval") + "</p>" +
+      "<p class='comment-text'>" + esc(c.text).replace(/\n/g, "<br>") + "</p>";
+    if (showApprove && !c.approved) {
+      html += "<button type='button' class='comment-approve' data-approve='" + esc(c.id) + "'>Approve</button>";
+    }
+    return html + "</article>";
+  }
+
+  async function loadComments() {
+    if (!commentsList) return;
+    try {
+      var url = "/.netlify/functions/comments";
+      if (operatorOn && operatorPass) url += "?passphrase=" + encodeURIComponent(operatorPass);
+      var res = await fetch(url);
+      var data = await res.json();
+      var list = data.comments || [];
+      if (!list.length) {
+        commentsList.innerHTML = "<p class='feed-loading'>No comments yet — be the first.</p>";
+        return;
+      }
+      commentsList.innerHTML = list.map(function (c) { return commentItemHTML(c, operatorOn); }).join("");
+    } catch (e) {
+      commentsList.innerHTML = "<p class='feed-loading'>Couldn't load comments.</p>";
+    }
+  }
+
+  if (commentsList) {
+    commentsList.addEventListener("click", async function (e) {
+      var b = e.target.closest ? e.target.closest("[data-approve]") : null;
+      if (!b || !operatorOn) return;
+      var id = b.getAttribute("data-approve");
+      var r = await fetch("/.netlify/functions/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ passphrase: operatorPass, approve: id })
+      });
+      if (r.ok) loadComments();
+    });
+  }
+
+  if (commentForm) {
+    commentForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var name = document.getElementById("comment-name").value.trim();
+      var text = document.getElementById("comment-text").value.trim();
+      var note = document.getElementById("comment-note");
+      if (!text) { note.textContent = "Write a little something first."; return; }
+      note.textContent = "Posting…";
+      try {
+        var res = await fetch("/.netlify/functions/comments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: name, text: text })
+        });
+        if (res.ok) {
+          note.textContent = "Thanks — your comment will show once Jon approves it.";
+          document.getElementById("comment-text").value = "";
+        } else {
+          note.textContent = "Hmm, that didn't go through. Try again.";
+        }
+      } catch (err) {
+        note.textContent = "Couldn't send just now. Try again in a bit.";
+      }
+    });
+  }
+
+  /* ---- Visit counter (skips Jon) ---- */
+  (function visitCounter() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("jon") === "1") {
+        localStorage.setItem("dwl_jon", "1");
+      }
+      var isJon = localStorage.getItem("dwl_jon") === "1";
+      var el = document.getElementById("visit-count");
+      var counted = sessionStorage.getItem("dwl_counted") === "1";
+      if (isJon) {
+        if (el) el.textContent = "Owner visits aren't counted.";
+        return;
+      }
+      fetch("/.netlify/functions/visits", { method: counted ? "GET" : "POST" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          sessionStorage.setItem("dwl_counted", "1");
+          if (el && typeof d.count === "number") el.textContent = "Visitors so far: " + d.count.toLocaleString();
+        })
+        .catch(function () { /* counter is best-effort */ });
+    } catch (e) { /* counter is best-effort */ }
+  })();
+
   // Seed greeting
   addMsg("ai", "Hi, I'm Gemma. Ask me about DeanWay Labs — the work, the brains behind it, or how personal AI you own actually works.");
   refreshOpUI();
   loadFeed();
+  loadComments();
 })();

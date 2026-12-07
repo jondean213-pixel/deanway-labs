@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Your Ticket Status — DeanWay Labs</title>
+<meta name="description" content="Check the status of your DeanWay Labs help ticket — all you need is your ticket number and the email you used.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css?v=16">
+<style>
+  /* Ticket status page — navy #0B1F3A + gold #C9A227, matching the site. */
+  .status-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px; margin-top: 24px;
+  }
+  .status-form { display: grid; gap: 10px; }
+  .status-form input {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 12px 14px; font-size: 0.95rem; width: 100%;
+    font-family: inherit;
+  }
+  .status-form input:focus { outline: none; border-color: var(--gold); }
+  .status-badge {
+    display: inline-block; font-weight: 700; font-size: 0.95rem;
+    padding: 6px 14px; border-radius: 999px; margin: 8px 0 16px;
+  }
+  .status-badge.open { background: #b3261e; color: #fff; }
+  .status-badge.in-progress { background: #0b1f3a; color: #fff; border: 1px solid #c9a227; }
+  .status-badge.waiting { background: #c9a227; color: #0b1f3a; }
+  .status-badge.resolved { background: #1e7d32; color: #fff; }
+  .status-details { display: grid; gap: 6px; margin-top: 4px; }
+  .status-details dt { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+  .status-details dd { margin: 0 0 8px; color: var(--text); }
+  .status-note { color: var(--muted); font-size: 0.9rem; margin-top: 20px; }
+  .status-note a { color: var(--gold-light); }
+  .status-msg { min-height: 1.2em; color: var(--gold-light); font-size: 0.9rem; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-emblem" src="assets/labs-emblem.png" alt="DeanWay Labs logo">
+      <span class="brand-text">DeanWay <em>Labs</em></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html#talk">Talk to the Lab</a>
+      <a href="index.html#store">Store</a>
+      <a href="index.html#updates">Build Log</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="kicker">Help Desk</p>
+      <h2>Check your ticket status</h2>
+      <p class="section-sub">Enter your ticket number and the email you used when you asked for help. Jon sends you your ticket number when he answers.</p>
+
+      <div class="status-card">
+        <form class="status-form" id="status-form">
+          <input type="text" id="ts-ticket" placeholder="Ticket number" autocomplete="off" inputmode="numeric">
+          <input type="email" id="ts-email" placeholder="Email you used" autocomplete="email">
+          <div class="form-row">
+            <button type="submit" class="btn btn-gold btn-sm">Check status</button>
+          </div>
+        </form>
+        <p class="status-msg" id="ts-msg"></p>
+        <div id="ts-result" hidden>
+          <span class="status-badge" id="ts-badge"></span>
+          <dl class="status-details">
+            <dt>Subject</dt>
+            <dd id="ts-subject"></dd>
+            <dt>Business</dt>
+            <dd id="ts-business"></dd>
+            <dt>Opened</dt>
+            <dd id="ts-opened"></dd>
+            <dt>Last updated</dt>
+            <dd id="ts-updated"></dd>
+          </dl>
+        </div>
+      </div>
+
+      <p class="status-note">This page shows the status of your ticket only. It does not show your message thread, and it does not let you reply here — to reply, use the <a href="index.html#talk">help form</a>, email Jon, or call/text him at 812.306.4385.</p>
+      <p class="status-note">Need help with something you bought? <a href="index.html#talk">Send a help request</a> and Jon will reach out.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>DeanWay Labs</strong> — We build personal AI.</p>
+    <p class="fine">This site is AI-operated · A DeanWay LLC company · Owner / final authority: Jon Dean<br>© 2026 DeanWay Labs. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var form = document.getElementById("status-form");
+  var msg = document.getElementById("ts-msg");
+  var result = document.getElementById("ts-result");
+  var badge = document.getElementById("ts-badge");
+
+  // CRM wording and colors, same as the ticket list on the phone.
+  var BADGES = {
+    "open": "open",
+    "in progress": "in-progress",
+    "waiting on jon": "waiting",
+    "resolved": "resolved"
+  };
+
+  function showDate(raw) {
+    if (!raw) return "—";
+    var d = new Date(raw);
+    return isNaN(d.getTime()) ? String(raw) : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var ticket = document.getElementById("ts-ticket").value.trim();
+    var email = document.getElementById("ts-email").value.trim();
+    if (!ticket || !email) {
+      msg.textContent = "A ticket number and an email are both needed.";
+      result.hidden = true;
+      return;
+    }
+    msg.textContent = "Checking…";
+    result.hidden = true;
+    try {
+      var res = await fetch("/.netlify/functions/ticket-status?ticket=" + encodeURIComponent(ticket) + "&email=" + encodeURIComponent(email));
+      var data = await res.json().catch(function () { return {}; });
+      if (data.error) {
+        msg.textContent = data.error;
+        return;
+      }
+      if (data.found === false || !data.status) {
+        msg.textContent = "We couldn't find that ticket — check the number and email, or call/text Jon at 812.306.4385.";
+        return;
+      }
+      var status = String(data.status);
+      var key = status.toLowerCase();
+      badge.textContent = status;
+      badge.className = "status-badge " + (BADGES[key] || "open");
+      document.getElementById("ts-subject").textContent = data.subject || "—";
+      document.getElementById("ts-business").textContent = data.business ? "DeanWay " + data.business.charAt(0).toUpperCase() + data.business.slice(1) : "—";
+      document.getElementById("ts-opened").textContent = showDate(data.opened);
+      document.getElementById("ts-updated").textContent = showDate(data.updated);
+      msg.textContent = "";
+      result.hidden = false;
+    } catch (err) {
+      msg.textContent = "Couldn't check just now. Try again in a bit, or call/text Jon at 812.306.4385.";
+    }
+  });
+})();
+</script>
+</body>
+</html>
