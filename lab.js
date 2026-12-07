@@ -153,12 +153,16 @@
     }
   }
 
-  chatForm.addEventListener("submit", function (e) {
+  // Chat UI wiring below is guarded: store.html loads this file for the
+  // visit counter only and has no chat UI, so skip the wiring there instead
+  // of throwing on missing elements. On index.html every element exists,
+  // so the wiring runs exactly as before.
+  chatForm && chatForm.addEventListener("submit", function (e) {
     e.preventDefault();
     sendChat(chatText.value);
   });
 
-  chips.addEventListener("click", function (e) {
+  chips && chips.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b || b.id === "chip-contact") return;
     sendChat(b.getAttribute("data-q"));
@@ -174,20 +178,21 @@
     document.getElementById("cf-phone").hidden = !isHelp;
     document.getElementById("cf-message").hidden = !isHelp;
   }
-  cfPurpose.addEventListener("change", function () {
+  cfPurpose && cfPurpose.addEventListener("change", function () {
     cfNote.textContent = "";
     refreshPurposeFields();
   });
 
-  chipContact.addEventListener("click", function () {
+  chipContact && chipContact.addEventListener("click", function () {
     contactForm.hidden = !contactForm.hidden;
     cfNote.textContent = "";
     refreshPurposeFields();
   });
-  document.getElementById("cf-cancel").addEventListener("click", function () {
+  var cfCancel = document.getElementById("cf-cancel");
+  cfCancel && cfCancel.addEventListener("click", function () {
     contactForm.hidden = true;
   });
-  contactForm.addEventListener("submit", async function (e) {
+  contactForm && contactForm.addEventListener("submit", async function (e) {
     e.preventDefault();
     var name = document.getElementById("cf-name").value.trim();
     var email = document.getElementById("cf-email").value.trim();
@@ -247,7 +252,7 @@
     }
   });
 
-  opLogin.addEventListener("click", function () {
+  opLogin && opLogin.addEventListener("click", function () {
     if (operatorOn) {
       operatorOn = false; operatorPass = "";
       sessionStorage.removeItem("dwl_op"); refreshOpUI();
@@ -508,18 +513,47 @@
     });
   }
 
-  /* ---- Visit counter (skips Jon) ---- */
+  /* ---- Visit counter (skips Jon) ----
+     Jon's visits are never counted. Two layers, both client-side:
+     1) Browser flag: visiting with ?jon=1 sets localStorage dwl_jon=1 AND a
+        long-lived dwl_jon=1 cookie (path=/, 1 year). On every page load the
+        cookie is re-set from localStorage when it is missing, so Jon only
+        ever needs the ?jon=1 link once — after that, the flag travels with
+        his browser and he never has to use the special link again.
+     2) The visit counts as Jon's when EITHER localStorage OR the cookie is
+        present. Jon's visits use GET (never POST), so the count never moves.
+     Server backup: netlify/functions/visits.js also checks the cookie and
+     Jon's IP list on POST. The cookie is the reliable mechanism — Jon's IP
+     changes (home WiFi / library WiFi / hotspot), so an IP list alone would
+     go stale. */
   (function visitCounter() {
+    function setJonCookie() {
+      try {
+        var expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+        document.cookie = "dwl_jon=1; expires=" + expires + "; path=/; SameSite=Lax";
+      } catch (e) { /* cookie is best-effort */ }
+    }
+    function hasJonCookie() {
+      try {
+        return /(?:^|;\s*)dwl_jon=1(?:;|$)/.test(document.cookie || "");
+      } catch (e) { return false; }
+    }
     try {
       var params = new URLSearchParams(window.location.search);
       if (params.get("jon") === "1") {
         localStorage.setItem("dwl_jon", "1");
+        setJonCookie();
       }
-      var isJon = localStorage.getItem("dwl_jon") === "1";
+      // Propagate the flag: localStorage -> cookie, so the cookie is set on
+      // every page even if it was cleared, and the server can see it.
+      if (localStorage.getItem("dwl_jon") === "1") setJonCookie();
+      var isJon = localStorage.getItem("dwl_jon") === "1" || hasJonCookie();
       var el = document.getElementById("visit-count");
       var counted = sessionStorage.getItem("dwl_counted") === "1";
       if (isJon) {
         if (el) el.textContent = "Owner visits aren't counted.";
+        // Jon's visit: GET only — never POST, so the count never moves.
+        fetch("/.netlify/functions/visits", { method: "GET" }).catch(function () { /* best-effort */ });
         return;
       }
       fetch("/.netlify/functions/visits", { method: counted ? "GET" : "POST" })
@@ -532,9 +566,10 @@
     } catch (e) { /* counter is best-effort */ }
   })();
 
-  // Seed greeting
-  addMsg("ai", "Hi, I'm Gemma. Ask me about DeanWay Labs — the work, the brains behind it, or how personal AI you own actually works.");
-  refreshOpUI();
-  loadFeed();
+  // Seed greeting + feeds — only on pages that have the chat UI (index.html).
+  // On store.html these elements don't exist; skip them so the file ends clean.
+  if (chatLog) addMsg("ai", "Hi, I'm Gemma. Ask me about DeanWay Labs — the work, the brains behind it, or how personal AI you own actually works.");
+  if (opLogin) refreshOpUI();
+  if (feed) loadFeed();
   loadComments();
 })();

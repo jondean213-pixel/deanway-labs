@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Store — Brains for Sale · DeanWay Labs</title>
+<meta name="description" content="Brains for sale from DeanWay Labs: small models that run on hardware you own, each listed with its license. One-time purchase — pay once, it is yours.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css?v=17">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <details class="menu">
+      <summary>☰ Menu</summary>
+      <nav class="menu-list">
+        <a href="index.html#talk">Talk to the Lab</a>
+        <a href="index.html#brains">Meet the Brains</a>
+        <a href="quietos.html">QuietOS</a>
+        <a href="store.html">Store</a>
+        <a href="index.html#updates">Build Log</a>
+        <a href="index.html#principles">Principles</a>
+        <a href="index.html#try">Try it</a>
+      </nav>
+    </details>
+    <a class="brand" href="index.html#top">
+      <img class="brand-emblem" src="assets/labs-emblem.png" alt="DeanWay Labs logo">
+      <span class="brand-text">DeanWay <em>Labs</em></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html#talk">Talk to the Lab</a>
+      <a href="index.html#brains">The Brains</a>
+      <a href="quietos.html">QuietOS</a>
+      <a href="store.html">Store</a>
+      <a href="index.html#updates">Build Log</a>
+      <a href="index.html#principles">Principles</a>
+      <a href="index.html#try">Try it</a>
+    </nav>
+    <span class="pill">AI-operated</span>
+  </div>
+</header>
+
+<main id="top">
+
+  <section id="store" class="section">
+    <div class="wrap">
+      <p class="kicker">The Lab store</p>
+      <h2>Brains for sale</h2>
+      <p class="section-sub">Small models that run on hardware you own. Each one is listed with its license. Buy one and you get two things: the model file to download, and a license key that activates it. One-time purchase — pay once, it is yours.</p>
+      <p class="section-sub checkout-note">Checkout is in test mode right now while Jon verifies the test payments — no real charges. The Buy buttons will go live once that check is done.</p>
+      <div class="cards">
+        <article class="card">
+          <p class="card-tag">Assistant brain · 1.5B</p>
+          <img class="store-img" src="assets/brain-qwen-instruct.webp" alt="Qwen 2.5 Instruct brain" loading="lazy">
+          <h3>Qwen 2.5 Instruct</h3>
+          <p>A general assistant brain. Answers questions, reasons, and helps with everyday tasks, right on your phone with no cloud. Red-teamed by Jon and Roman.</p>
+          <p class="store-license">Apache License 2.0 · Base model by Alibaba Cloud (Qwen)</p>
+          <p class="store-price">$19 <span>one-time</span></p>
+          <button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="brain_qwen_instruct">Buy — $19</button>
+          <p class="buy-note" hidden></p>
+        </article>
+        <article class="card">
+          <p class="card-tag">Coding brain · 1.5B</p>
+          <img class="store-img" src="assets/brain-opencoder.webp" alt="OpenCoder brain" loading="lazy">
+          <h3>OpenCoder</h3>
+          <p>A coding brain. Writes and completes code from plain instructions, right on your phone with no cloud. Red-teamed by Jon and Roman.</p>
+          <p class="store-license">Apache License 2.0 · Base model by OpenCoder</p>
+          <p class="store-price">$19 <span>one-time</span></p>
+          <button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="brain_opencoder">Buy — $19</button>
+          <p class="buy-note" hidden></p>
+        </article>
+        <article class="card">
+          <p class="card-tag">Coding brain · 1.5B</p>
+          <img class="store-img" src="assets/brain-qwen-coder.webp" alt="Qwen 2.5 Coder brain" loading="lazy">
+          <h3>Qwen 2.5 Coder</h3>
+          <p>A coding brain built for the Lab. Writes and completes code from plain instructions, right on your phone with no cloud.</p>
+          <p class="store-license">Apache License 2.0 · Base model by Alibaba Cloud (Qwen)</p>
+          <p class="store-price">$19 <span>one-time</span></p>
+          <button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="brain_qwen_coder">Buy — $19</button>
+          <p class="buy-note" hidden></p>
+        </article>
+        <article class="card">
+          <p class="card-tag">Function brain · 270M</p>
+          <img class="store-img" src="assets/brain-functiongemma.webp" alt="FunctionGemma brain" loading="lazy">
+          <h3>FunctionGemma</h3>
+          <p>A small, fast brain that calls functions and tools. Built for on-device tasks and the Travels side.</p>
+          <p class="store-license">Gemma Terms of Use · Base model by Google</p>
+          <p class="store-price">$9 <span>one-time</span></p>
+          <button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="brain_functiongemma">Buy — $9</button>
+          <p class="buy-note" hidden></p>
+        </article>
+        <article class="card">
+          <p class="card-tag">Assistant brain · 270M</p>
+          <img class="store-img" src="assets/brain-gemma3.webp" alt="Gemma 3 IT brain" loading="lazy">
+          <h3>Gemma 3 IT</h3>
+          <p>A small instruction-tuned brain. Answers and follows instructions, right on your phone with no cloud.</p>
+          <p class="store-license">Gemma Terms of Use · Base model by Google</p>
+          <p class="store-price">$9 <span>one-time</span></p>
+          <button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="brain_gemma3">Buy — $9</button>
+          <p class="buy-note" hidden></p>
+        </article>
+        <article class="card card-bundle">
+          <p class="card-tag">Bundle · All five brains</p>
+          <img class="store-img" src="assets/labs-neural-brain.webp" alt="All five brains together" loading="lazy">
+          <h3>All five brains</h3>
+          <p>Every brain in the store, together. The assistant, both coders, and both small brains — one purchase, five downloads, five license keys.</p>
+          <p class="store-license">Licenses as listed per brain · Base models by Alibaba Cloud, OpenCoder, and Google</p>
+          <p class="store-price">$49 <span>one-time · save $26</span></p>
+          <button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="brain_bundle">Buy all five — $49</button>
+          <p class="buy-note" hidden></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>DeanWay Labs</strong> — We build personal AI.</p>
+    <p class="fine">This site is AI-operated · A DeanWay LLC company · Owner / final authority: Jon Dean<br>© 2026 DeanWay Labs. All rights reserved.</p>
+    <p class="fine" id="visit-count"></p>
+  </div>
+</footer>
+
+<script src="checkout.js?v=1"></script>
+<script src="lab.js?v=17"></script>
+</body>
+</html>
