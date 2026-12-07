@@ -67,7 +67,7 @@ export const PLANS = {
     products: ["brain:qwen-instruct"],
     stripe_price: "price_1Uj4hS08EtZmmEA9GmCufNiW",
     usd_one_time: 19,
-    download_url: "https://drive.google.com/uc?export=download&id=17t7LqU49wrOuCwfLbkUr7FqTDzrF4ccF",
+    download_url: "https://github.com/jondean213-pixel/deanway-labs/releases/download/brains-v1/qwen2.5-1.5b-instruct-q4_k_m.gguf",
   },
   brain_opencoder: {
     display_name: "OpenCoder brain",
@@ -75,7 +75,7 @@ export const PLANS = {
     products: ["brain:opencoder"],
     stripe_price: "price_1Uj4hv08EtZmmEA9srv6pRZb",
     usd_one_time: 19,
-    download_url: "https://drive.google.com/uc?export=download&id=1ftbdOzvA_hrMOi5AtpL64yWulBeCzsrV",
+    download_url: "https://github.com/jondean213-pixel/deanway-labs/releases/download/brains-v1/opencoder-1.5b-instruct-iq4_xs.gguf",
   },
   brain_qwen_coder: {
     display_name: "Qwen Coder brain",
@@ -83,7 +83,7 @@ export const PLANS = {
     products: ["brain:qwen-coder"],
     stripe_price: "price_1Uj4iK08EtZmmEA9xccNuuGE",
     usd_one_time: 19,
-    download_url: "https://drive.google.com/uc?export=download&id=1CtnxvtlWhY1VBgjLzAqModqQMmekawtm",
+    download_url: "https://github.com/jondean213-pixel/deanway-labs/releases/download/brains-v1/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
   },
   brain_functiongemma: {
     display_name: "FunctionGemma brain",
@@ -91,7 +91,7 @@ export const PLANS = {
     products: ["brain:functiongemma"],
     stripe_price: "price_1Uj4in08EtZmmEA9kp8tywK7",
     usd_one_time: 9,
-    download_url: "https://drive.google.com/uc?export=download&id=1IWHMQvVmrFmgppdhjYIihNqrw07-X8wM",
+    download_url: "https://github.com/jondean213-pixel/deanway-labs/releases/download/brains-v1/functiongemma-270m.litertlm",
   },
   brain_gemma3: {
     display_name: "Gemma 3 brain",
@@ -99,7 +99,7 @@ export const PLANS = {
     products: ["brain:gemma3"],
     stripe_price: "price_1Uj4jE08EtZmmEA9HBhk6nHS",
     usd_one_time: 9,
-    download_url: "https://drive.google.com/uc?export=download&id=1-8j0uyW9G_25jSiMXrzXxO4TTgCeRHyO",
+    download_url: "https://github.com/jondean213-pixel/deanway-labs/releases/download/brains-v1/gemma3-270m-it-q8.litertlm",
   },
   brain_bundle: {
     display_name: "All five brains",
@@ -107,6 +107,6 @@ export const PLANS = {
     products: ["brain:qwen-instruct", "brain:opencoder", "brain:qwen-coder", "brain:functiongemma", "brain:gemma3"],
     stripe_price: "price_1Uj4jj08EtZmmEA9Ar8e4ySV",
     usd_one_time: 49,
-    download_url: "https://drive.google.com/drive/folders/1fZn48f5dx-ZDam-TK6BRwS0HPo8QnC6O",
+    download_url: "https://github.com/jondean213-pixel/deanway-labs/releases/tag/brains-v1",
   },
 };
