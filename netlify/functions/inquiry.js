@@ -1,6 +1,6 @@
-import { getStore } from "@netlify/blobs";
+import { connectLambda, getStore } from "@netlify/blobs";
 
-export default async (req) => {
+const v2Handler = async (req) => {
   const store = getStore("lab-inquiries");
   const url = new URL(req.url);
 
@@ -38,4 +38,17 @@ export default async (req) => {
   }
 
   return new Response("Method not allowed", { status: 405 });
+};
+
+// v1 adapter: API deploys register Lambda handlers, so wrap the v2 handler.
+export const handler = async (event) => {
+  connectLambda(event);
+  const host = event.headers?.host || "deanwaylabs.com";
+  const qs = event.rawQuery ? `?${event.rawQuery}` : "";
+  const url = `https://${host}${event.path || "/"}${qs}`;
+  const method = event.httpMethod || "GET";
+  const body = method === "GET" || method === "HEAD" ? undefined
+    : (event.isBase64Encoded ? Buffer.from(event.body || "", "base64") : (event.body || undefined));
+  const res = await v2Handler(new Request(url, { method, headers: event.headers || {}, body }));
+  return { statusCode: res.status, headers: Object.fromEntries(res.headers), body: await res.text() };
 };

@@ -6,7 +6,7 @@
 // Fractional AI never issues a license key (see lib/plans.js FRACTIONAL).
 // Optional email backup (lib/email-backup.js) is disabled unless env is set;
 // the success page is the primary key delivery. Never log a key.
-import { getStore } from "@netlify/blobs";
+import { connectLambda, getStore } from "@netlify/blobs";
 import { handleInvoicePaid, verifyStripeSignature, signerFromEnv, linePriceId, PLANS, FRACTIONAL_BY_PRICE } from "./lib/license-core.js";
 import { FRACTIONAL } from "./lib/plans.js";
 import { issueBrainKey } from "./lib/brain-license.js";
@@ -72,6 +72,7 @@ async function maybeEmailOnboarding(store, { sessionId, to, plan }) {
 }
 
 export const handler = async (event) => {
+  connectLambda(event);
   // Signature is over the exact raw body; decode first if Netlify base64'd it.
   const raw = event.isBase64Encoded
     ? Buffer.from(event.body ?? "", "base64").toString("utf8")

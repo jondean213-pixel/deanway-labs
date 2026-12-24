@@ -3,7 +3,7 @@
 // POST { text } -> { verdict, reason, held, total }
 // Stores only sanitized attack text, verdict, timestamp in Blobs.
 // No IPs, no emails, no model call. Demo rules only.
-import { getStore } from "@netlify/blobs";
+import { connectLambda, getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 import { sanitize, moderate, governCheck, rateCheck, addToFeed, heldCount, MAX_LEN } from "./lib/attack-wall-core.js";
 
@@ -23,6 +23,7 @@ async function load(store, key, fallback) {
 }
 
 export const handler = async (event) => {
+  connectLambda(event);
   let store;
   try {
     store = getStore("attack-wall");

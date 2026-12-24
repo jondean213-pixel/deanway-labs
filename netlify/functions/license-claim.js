@@ -5,7 +5,7 @@
 // One-time purchases (no invoice) -> issueBrainKey from line items.
 // Fractional AI subscriptions -> {status:"onboarding"}, never a key.
 // Never leaks Stripe errors to the visitor; generic statuses only. Never log a key.
-import { getStore } from "@netlify/blobs";
+import { connectLambda, getStore } from "@netlify/blobs";
 import { keyForInvoice, handleInvoicePaid, signerFromEnv, linePriceId, PLANS, FRACTIONAL_BY_PRICE } from "./lib/license-core.js";
 import { FRACTIONAL } from "./lib/plans.js";
 import { issueBrainKey } from "./lib/brain-license.js";
@@ -38,6 +38,7 @@ const onboarding = (plan) =>
   json(200, { status: "onboarding", plan, display_name: FRACTIONAL[plan]?.display_name ?? plan });
 
 export const handler = async (event) => {
+  connectLambda(event);
   const sid = event.queryStringParameters?.session_id ?? "";
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) return json(400, { status: "bad_request" });
   if (!process.env.STRIPE_SECRET_KEY) return json(500, { status: "not_configured" });
