@@ -446,3 +446,60 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 10px; }
 }
 .how-list strong { display: block; color: #fff; margin-bottom: 4px; font-size: 1.05rem; }
 .how-list span { color: var(--muted); font-size: 0.95rem; }
+
+/* Deploy A staged additions */
+.trust-receipt{margin-top:14px;padding:12px;border:1px solid var(--gold,#C9A227);border-radius:10px;text-align:left;word-break:break-word}
+.receipt-title{font-weight:700;color:var(--gold-light,#C9A227)}
+.receipt-hash{font-family:monospace;font-size:.78em;word-break:break-all}
+
+/* ---- Deploy B staged additions ---- */
+/* Send-button fix (Gemma chat, ~360px phones): the text input could not
+   shrink below its intrinsic width (flex item min-width:auto), so mic +
+   Send were pushed past the card edge and clipped by overflow:hidden.
+   min-width:0 lets the input absorb the squeeze; mic/Send never shrink. */
+.chat-input { max-width: 100%; }
+.chat-input input { flex: 1 1 auto; min-width: 0; width: auto; }
+.chat-input .mic-btn { flex: 0 0 auto; }
+.chat-input .btn { flex: 0 0 auto; white-space: nowrap; border: none; font-family: inherit; cursor: pointer; }
+@media (max-width: 560px) {
+  .chat-input { gap: 8px; padding: 12px; }
+  .chat-input input { padding: 12px 14px; }
+  .chat-input .mic-btn { width: 44px; height: 44px; }
+  .chat-input .btn-sm { padding: 10px 16px; }
+}
+
+/* Journey Scroll: Jon's story videos (portrait 9:16, phone-first) */
+.journey-item {
+  margin: 0 auto 30px; max-width: 400px; border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; background: var(--surface);
+}
+.journey-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
+  background: #000; object-fit: contain;
+}
+.journey-item figcaption { padding: 14px 18px; color: var(--muted); font-size: 0.9rem; }
+.journey-item figcaption strong { display: block; color: #fff; font-size: 1.05rem; }
+.journey-item figcaption span { display: block; margin-top: 2px; }
+
+/* Phone Proof (stand-in until STATUS_URL is set in index.html) */
+.phone-proof-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px 24px;
+}
+.phone-proof-state { color: #fff; font-weight: 700; margin-bottom: 6px; }
+.phone-proof-verified { color: var(--muted); font-size: 0.95rem; }
+.phone-proof-devices { list-style: none; display: grid; gap: 6px; margin-top: 12px; }
+.phone-proof-devices:empty { margin-top: 0; }
+.phone-proof-devices li { color: var(--muted); font-size: 0.95rem; }
+.phone-proof-devices li::before { content: "✓ "; color: var(--gold-light); font-weight: 700; }
+
+/* Deploy C: Gemma Door badge + Attack Wall */
+.governor-badge{display:inline-block;margin-top:4px;padding:2px 10px;border:1px solid var(--gold,#c9a227);border-radius:999px;font-size:.78rem;color:var(--gold-light,#e8c766)}
+.badge-block{color:#ff8a8a;border-color:#ff8a8a}
+.badge-allow{color:#8affb0;border-color:#8affb0}
+.attack-score{font-weight:700;color:var(--gold-light,#e8c766)}
+.attack-feed{list-style:none;padding:0;margin:16px 0 0}
+.attack-feed li{padding:10px 0;border-top:1px solid rgba(201,162,39,.25);overflow-wrap:anywhere}
+.attack-verdict{font-weight:700;font-size:.8rem;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-right:6px}
+.attack-time{display:block;font-size:.78rem;opacity:.7;margin-top:2px}
+#attack-form input{min-width:0;flex:1}

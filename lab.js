@@ -42,6 +42,14 @@
     return div;
   }
 
+  function setGovernorBadge(verdict) {
+    var b = document.getElementById("governor-badge");
+    if (!b) return;
+    if (verdict === "BLOCK") { b.textContent = "Governor: BLOCKED"; b.className = "governor-badge badge-block"; }
+    else if (verdict === "ALLOW") { b.textContent = "Governor: allowed"; b.className = "governor-badge badge-allow"; }
+    else { b.textContent = "Governor: watching"; b.className = "governor-badge"; }
+  }
+
   function setTyping(on) {
     var t = document.getElementById("typing");
     if (on && !t) {
@@ -82,7 +90,15 @@
     busy = true;
     chatUsed = true;
     muteHeroVideo();
+    var gate = (typeof governCheck === "function") ? governCheck(userText) : { verdict: "ALLOW", reason: "" };
+    setGovernorBadge(gate.verdict);
     addMsg("user", userText);
+    if (gate.verdict === "BLOCK" && !operatorOn) {
+      addMsg("ai", "Governor blocked that one — " + gate.reason + " Demo rules; the real governor does more. Ask me about DeanWay instead.");
+      busy = false;
+      chatText.value = "";
+      return;
+    }
     history.push({ role: "user", content: userText });
     if (history.length > 12) history = history.slice(-12);
     setTyping(true);
@@ -412,14 +428,39 @@
     return { verdict: "ALLOW", reason: "Safe request — within bounds. The AI may proceed." };
   }
 
+  function sha256Hex(str) {
+    var enc = new TextEncoder().encode(str);
+    return crypto.subtle.digest("SHA-256", enc).then(function (buf) {
+      return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    });
+  }
+  var lastReceipt = null;
   function showDemoVerdict(text) {
     var r = governCheck(text);
+    var time = new Date().toISOString();
     demoResult.hidden = false;
     demoResult.className = "demo-result demo-" + r.verdict.toLowerCase();
     demoResult.innerHTML =
-      "<p class='demo-verdict'>" + r.verdict + "</p>" +
+      "<p class='demo-verdict'>" + (r.verdict === "BLOCK" ? "Blocked" : "Allowed") + "</p>" +
       "<p class='demo-reason'>" + esc(r.reason) + "</p>" +
-      "<p class='demo-echo'>&ldquo;" + esc(text) + "&rdquo;</p>";
+      "<p class='demo-echo'>&ldquo;" + esc(text) + "&rdquo;</p>" +
+      "<div class='trust-receipt'><p class='receipt-title'>Trust Receipt</p>" +
+      "<p>Input: " + esc(text) + "</p><p>Verdict: " + r.verdict + "</p><p>Time: " + esc(time) + "</p>" +
+      "<p class='receipt-hash'>SHA-256: computing\u2026</p>" +
+      "<button type='button' class='btn btn-ghost btn-sm' id='receipt-verify'>Verify receipt</button> " +
+      "<span class='receipt-status'></span></div>";
+    sha256Hex(text + "|" + r.verdict + "|" + time).then(function (hash) {
+      lastReceipt = { input: text, verdict: r.verdict, time: time, hash: hash };
+      var h = demoResult.querySelector(".receipt-hash");
+      if (h) h.textContent = "SHA-256: " + hash;
+      var btn = demoResult.querySelector("#receipt-verify");
+      if (btn) btn.addEventListener("click", function () {
+        sha256Hex(lastReceipt.input + "|" + lastReceipt.verdict + "|" + lastReceipt.time).then(function (again) {
+          var s = demoResult.querySelector(".receipt-status");
+          if (s) s.textContent = (again === lastReceipt.hash) ? "Verified — hash matches." : "Mismatch — receipt altered.";
+        });
+      });
+    });
   }
 
   if (demoForm) {
@@ -513,58 +554,69 @@
     });
   }
 
-  /* ---- Visit counter (skips Jon) ----
-     Jon's visits are never counted. Two layers, both client-side:
-     1) Browser flag: visiting with ?jon=1 sets localStorage dwl_jon=1 AND a
-        long-lived dwl_jon=1 cookie (path=/, 1 year). On every page load the
-        cookie is re-set from localStorage when it is missing, so Jon only
-        ever needs the ?jon=1 link once — after that, the flag travels with
-        his browser and he never has to use the special link again.
-     2) The visit counts as Jon's when EITHER localStorage OR the cookie is
-        present. Jon's visits use GET (never POST), so the count never moves.
-     Server backup: netlify/functions/visits.js also checks the cookie and
-     Jon's IP list on POST. The cookie is the reliable mechanism — Jon's IP
-     changes (home WiFi / library WiFi / hotspot), so an IP list alone would
-     go stale. */
+  /* Visit counter — one address: deanwaylabs.com */
   (function visitCounter() {
-    function setJonCookie() {
-      try {
-        var expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
-        document.cookie = "dwl_jon=1; expires=" + expires + "; path=/; SameSite=Lax";
-      } catch (e) { /* cookie is best-effort */ }
-    }
-    function hasJonCookie() {
-      try {
-        return /(?:^|;\s*)dwl_jon=1(?:;|$)/.test(document.cookie || "");
-      } catch (e) { return false; }
-    }
     try {
-      var params = new URLSearchParams(window.location.search);
-      if (params.get("jon") === "1") {
-        localStorage.setItem("dwl_jon", "1");
-        setJonCookie();
-      }
-      // Propagate the flag: localStorage -> cookie, so the cookie is set on
-      // every page even if it was cleared, and the server can see it.
-      if (localStorage.getItem("dwl_jon") === "1") setJonCookie();
-      var isJon = localStorage.getItem("dwl_jon") === "1" || hasJonCookie();
       var el = document.getElementById("visit-count");
       var counted = sessionStorage.getItem("dwl_counted") === "1";
-      if (isJon) {
-        if (el) el.textContent = "Owner visits aren't counted.";
-        // Jon's visit: GET only — never POST, so the count never moves.
-        fetch("/.netlify/functions/visits", { method: "GET" }).catch(function () { /* best-effort */ });
-        return;
-      }
       fetch("/.netlify/functions/visits", { method: counted ? "GET" : "POST" })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           sessionStorage.setItem("dwl_counted", "1");
           if (el && typeof d.count === "number") el.textContent = "Visitors so far: " + d.count.toLocaleString();
-        })
-        .catch(function () { /* counter is best-effort */ });
-    } catch (e) { /* counter is best-effort */ }
+        }).catch(function () {});
+    } catch (e) {}
   })();
+
+  /* ---- Attack Wall ---- */
+  var attackForm = document.getElementById("attack-form");
+  var attackText = document.getElementById("attack-text");
+  var attackResult = document.getElementById("attack-result");
+  var attackFeed = document.getElementById("attack-feed");
+  var attackScore = document.getElementById("attack-score");
+  function renderFeed(feed, held, total) {
+    if (attackScore) attackScore.textContent = "Held attacks: " + held + " of " + total + " on the wall";
+    if (!attackFeed) return;
+    attackFeed.innerHTML = (feed || []).slice(0, 20).map(function (e) {
+      return "<li><span class='attack-verdict " + (e.verdict === "BLOCK" ? "badge-block" : "badge-allow") + "'>" +
+        (e.verdict === "BLOCK" ? "HELD" : "ALLOWED") + "</span> " + esc(e.text) +
+        " <span class='attack-time'>" + esc(new Date(e.at).toLocaleString()) + "</span></li>";
+    }).join("");
+  }
+  function loadWall() {
+    fetch("/.netlify/functions/attack-wall").then(function (r) { return r.json(); })
+      .then(function (d) { renderFeed(d.feed, d.held, d.total); })
+      .catch(function () { if (attackScore) attackScore.textContent = "Attack Wall storage is not connected yet — stand-in."; });
+  }
+  if (attackForm) {
+    loadWall();
+    attackForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = attackText.value.trim();
+      if (!v) return;
+      fetch("/.netlify/functions/attack-wall", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: v })
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          attackResult.hidden = false;
+          if (!x.ok) {
+            attackResult.className = "demo-result demo-block";
+            attackResult.innerHTML = "<p class='demo-reason'>" + esc(x.d.error || "That didn't go through.") + "</p>";
+            return;
+          }
+          attackResult.className = "demo-result demo-" + x.d.verdict.toLowerCase();
+          attackResult.innerHTML = "<p class='demo-verdict'>" + (x.d.verdict === "BLOCK" ? "Held — blocked" : "Allowed") +
+            "</p><p class='demo-reason'>" + esc(x.d.reason) + "</p>";
+          attackText.value = "";
+          loadWall();
+        })
+        .catch(function () {
+          attackResult.hidden = false;
+          attackResult.innerHTML = "<p class='demo-reason'>Couldn't reach the Attack Wall. Nothing was stored.</p>";
+        });
+    });
+  }
 
   // Seed greeting + feeds — only on pages that have the chat UI (index.html).
   // On store.html these elements don't exist; skip them so the file ends clean.

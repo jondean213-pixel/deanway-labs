@@ -6,12 +6,14 @@
 // signed on demand with the CURRENT signer {kid, seed}. Rotating = changing two
 // env vars. Every claim/refresh after that hands out keys under the new kid.
 import { createHash, createHmac, createPrivateKey, createPublicKey, sign as edSign, verify as edVerify, timingSafeEqual } from "node:crypto";
-import { PLANS } from "./plans.js";
+import { PLANS, FRACTIONAL_BY_PRICE, priceIdsForPlan } from "./plans.js";
 
 export const PREFIX = "QOS1";
-export { PLANS };
+export { PLANS, FRACTIONAL_BY_PRICE, priceIdsForPlan };
+// Live + test + extra price ids all resolve to their plan (see plans.js).
+// Fractional prices are deliberately absent: they never issue a key.
 export const PLAN_BY_PRICE = Object.fromEntries(
-  Object.entries(PLANS).filter(([, p]) => p.stripe_price).map(([name, p]) => [p.stripe_price, name]),
+  Object.entries(PLANS).flatMap(([name, p]) => priceIdsForPlan(p).map((id) => [id, name])),
 );
 
 export const b64u = (b) => Buffer.from(b).toString("base64url");
@@ -95,12 +97,23 @@ export async function handleInvoicePaid(event, store, signer) {
   if (event?.type !== "invoice.paid") return { status: "ignored", detail: String(event?.type) };
   const inv = event.data.object;
   const line = (inv.lines?.data ?? []).find((l) => PLAN_BY_PRICE[linePriceId(l) ?? ""]);
-  if (!line) return { status: "unknown_price", detail: (inv.lines?.data ?? []).map(linePriceId).join(",") };
+  if (!line) {
+    // Fractional AI invoices land here every month. That is expected, not an
+    // error, and must never issue a key.
+    const frac = (inv.lines?.data ?? []).map(linePriceId).find((id) => FRACTIONAL_BY_PRICE[id]);
+    if (frac) return { status: "fractional", plan: FRACTIONAL_BY_PRICE[frac], invoice: inv.id };
+    return { status: "unknown_price", detail: (inv.lines?.data ?? []).map(linePriceId).join(",") };
+  }
   const plan = PLAN_BY_PRICE[linePriceId(line)];
 
   // Idempotent: one license per invoice; the payload is deterministic and Ed25519 is deterministic.
   const existingLid = await store.get(`inv/${inv.id}`);
-  if (existingLid) return { status: "already_issued", key: signKey((await payloadFor(store, existingLid)), signer), invoice: inv.id };
+  if (existingLid) {
+    const existing = await payloadFor(store, existingLid);
+    // A lid without its payload (partial write) must re-issue below, not crash
+    // signKey(null) and put Stripe into a retry loop.
+    if (existing) return { status: "already_issued", key: signKey(existing, signer), plan, lid: existing.lid, invoice: inv.id };
+  }
 
   const payload = {
     v: 1,
@@ -118,7 +131,7 @@ export async function handleInvoicePaid(event, store, signer) {
   const prevLid = await store.get(`latest/${payload.sub}/${plan}`);
   const prev = prevLid ? await payloadFor(store, prevLid) : null;
   if (!prev || prev.exp < payload.exp) await store.set(`latest/${payload.sub}/${plan}`, payload.lid);
-  return { status: "issued", key: signKey(payload, signer), invoice: inv.id };
+  return { status: "issued", key: signKey(payload, signer), plan, lid: payload.lid, invoice: inv.id };
 }
 
 // Refresh / re-request: the device sends the key it holds.
@@ -145,6 +158,8 @@ export async function refreshKey(
 export function signerFromEnv(get) {
   const kid = get("QOS_SIGNING_KID"), seed = get("QOS_SIGNING_KEY");
   if (!kid || !seed) throw new Error("QOS_SIGNING_KID / QOS_SIGNING_KEY not set");
+  // Fail as not_configured up front instead of crashing at first sign.
+  if (unb64u(seed).length !== 32) throw new Error("QOS_SIGNING_KEY must be a 32-byte Ed25519 seed (base64url)");
   return { kid, seed };
 }
 export function ringFromEnv(get) {

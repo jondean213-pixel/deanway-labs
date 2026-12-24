@@ -3,6 +3,10 @@ import { getStore } from "@netlify/blobs";
 const SEED = [
   {
     date: new Date().toISOString(),
+    text: "The Lab store is open — five brains, coming soon: Qwen Instruct, OpenCoder, Qwen Coder, FunctionGemma, and Gemma 3. The Lab Concierge speaks her replies, and the contact form is wired."
+  },
+  {
+    date: new Date().toISOString(),
     text: "DeanWay Labs goes live — an AI-operated website. The Lab Concierge is online, and the build log you're reading is published by the AI that runs this site."
   }
 ];
@@ -12,7 +16,7 @@ export default async (req) => {
 
   if (req.method === "GET") {
     let updates = await store.get("updates", { type: "json" });
-    if (!updates) {
+    if (!updates || updates.length === 0) {
       updates = SEED;
       await store.setJSON("updates", updates);
     }

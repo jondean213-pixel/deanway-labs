@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thank you — DeanWay Labs</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .key-box{width:100%;box-sizing:border-box;margin:1rem 0;padding:.8rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;word-break:break-all}
+  .claim-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="section">
+  <div class="wrap narrow">
+    <p class="kicker">DeanWay Labs</p>
+    <h1>Payment received. Thank you.</h1>
+
+    <!-- Status area: exactly one state is visible at a time.
+         Standing text carries no delivery promise; the 24-hour fallback
+         appears only inside the failure state below (Jon, Dec 24 2026). -->
+    <div aria-live="polite">
+      <p id="state-pending">Getting your license key…</p>
+
+      <div id="state-ok" hidden>
+        <p id="ok-plan"></p>
+        <label for="key">Your license key — save it somewhere safe:</label>
+        <textarea id="key" class="key-box" readonly rows="4"></textarea>
+        <div class="claim-actions">
+          <button type="button" class="btn btn-gold" id="copy">Copy key</button>
+          <a class="btn" id="download" href="#" target="_blank" rel="noopener" hidden>Download your file</a>
+        </div>
+        <p id="copy-note" hidden>Copied.</p>
+        <p id="download-note" hidden>Jon emails your download instructions within 24 hours. Your key above is already valid.</p>
+      </div>
+
+      <div id="state-onboarding" hidden>
+        <p id="onboarding-plan"></p>
+        <p>Jon emails your onboarding and portal details within 24 hours. If they do not arrive within 24 hours, check spam, then email <a href="mailto:jon@deanwaylabs.com">jon@deanwaylabs.com</a> with your checkout email.</p>
+      </div>
+
+      <div id="state-fallback" hidden>
+        <p>We could not load your key on this page yet. Jon emails your key and download instructions within 24 hours — or, if you started a Fractional AI plan, your onboarding details within 24 hours. If nothing arrives within 24 hours, check spam, then email <a href="mailto:jon@deanwaylabs.com">jon@deanwaylabs.com</a> with your checkout email and product name.</p>
+        <p class="claim-actions"><button type="button" class="btn btn-gold" id="retry">Try loading my key again</button></p>
+      </div>
+    </div>
+
+    <p><a class="btn btn-gold" href="store.html">Back to store</a> <a class="btn" href="license.html">License page</a></p>
+  </div>
+</main>
+<script>
+(function () {
+  var sid = new URLSearchParams(location.search).get("session_id");
+  var els = {
+    pending: document.getElementById("state-pending"),
+    ok: document.getElementById("state-ok"),
+    onboarding: document.getElementById("state-onboarding"),
+    fallback: document.getElementById("state-fallback"),
+    plan: document.getElementById("ok-plan"),
+    key: document.getElementById("key"),
+    copy: document.getElementById("copy"),
+    copyNote: document.getElementById("copy-note"),
+    download: document.getElementById("download"),
+    downloadNote: document.getElementById("download-note"),
+    onboardingPlan: document.getElementById("onboarding-plan"),
+    retry: document.getElementById("retry")
+  };
+  var MAX_TRIES = 8, DELAY_MS = 2500, tries = 0, timer = null;
+
+  function show(name) {
+    ["pending", "ok", "onboarding", "fallback"].forEach(function (n) {
+      els[n].hidden = n !== name;
+    });
+  }
+
+  function showOk(j) {
+    els.plan.textContent = j.display_name
+      ? "Here is your " + j.display_name + " license key."
+      : "Here is your license key.";
+    els.key.value = j.key;
+    if (j.download_url) {
+      els.download.href = j.download_url;
+      els.download.hidden = false;
+      els.downloadNote.hidden = true;
+    } else if (["governor_small_business", "governor_professional", "sentinel_19", "sentinel_99", "bundle_39", "bundle_249"].indexOf(j.plan) !== -1) {
+      // QuietOS subscription key: no file download attached to the key.
+      els.download.hidden = true;
+      els.downloadNote.hidden = true;
+    } else {
+      els.download.hidden = true;
+      els.downloadNote.hidden = false;
+    }
+    show("ok");
+  }
+
+  function showOnboarding(j) {
+    els.onboardingPlan.textContent = j && j.display_name
+      ? "You are starting " + j.display_name + "."
+      : "You are starting your Fractional AI plan.";
+    show("onboarding");
+  }
+
+  function claim() {
+    tries += 1;
+    fetch("/api/license/claim?session_id=" + encodeURIComponent(sid), { cache: "no-store" })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) {
+        if (j.status === "ok" && j.key) { showOk(j); return; }
+        if (j.status === "onboarding" || j.status === "not_brain") { showOnboarding(j); return; }
+        if (j.status === "pending" && tries < MAX_TRIES) {
+          show("pending");
+          timer = setTimeout(claim, DELAY_MS);
+          return;
+        }
+        show("fallback");
+      })
+      .catch(function () {
+        if (tries < MAX_TRIES) {
+          show("pending");
+          timer = setTimeout(claim, DELAY_MS);
+          return;
+        }
+        show("fallback");
+      });
+  }
+
+  els.copy.addEventListener("click", function () {
+    function done() { els.copyNote.hidden = false; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(els.key.value).then(done, function () {
+        els.key.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        done();
+      });
+    } else {
+      els.key.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      done();
+    }
+  });
+
+  els.retry.addEventListener("click", function () {
+    if (!sid) { show("fallback"); return; }
+    tries = 0;
+    if (timer) clearTimeout(timer);
+    show("pending");
+    claim();
+  });
+
+  if (!sid) {
+    show("fallback");
+  } else {
+    show("pending");
+    claim();
+  }
+})();
+</script>
+</body>
+</html>

@@ -4,15 +4,15 @@
 // brain key, keyed by the session id. Brain keys NEVER expire (exp: null) —
 // a brain is bought once and owned outright, like the download itself.
 import { createHash } from "node:crypto";
-import { PLANS, linePriceId, signKey, b64u } from "./license-core.js";
+import { PLANS, linePriceId, signKey, b64u, priceIdsForPlan } from "./license-core.js";
 
 // A brain plan is a one-time purchase: usd_one_time set. (Its stripe_price is
 // null until the price is created in Stripe; skip those — they can never match
 // a real line item.)
 const BRAIN_BY_PRICE = Object.fromEntries(
   Object.entries(PLANS)
-    .filter(([, p]) => p.usd_one_time != null && p.stripe_price)
-    .map(([name, p]) => [p.stripe_price, name]),
+    .filter(([, p]) => p.usd_one_time != null)
+    .flatMap(([name, p]) => priceIdsForPlan(p).map((id) => [id, name])),
 );
 
 // Store layout additions (Blobs "quietos-licenses"):
@@ -43,6 +43,8 @@ export async function issueBrainKey(session, store, signer, priceIds = null) {
         status: "already_issued",
         key: signKey(JSON.parse(raw), signer),
         plan,
+        display_name: PLANS[plan].display_name,
+        lid: existingLid,
         download_url: PLANS[plan].download_url ?? null,
       };
     }
@@ -64,6 +66,8 @@ export async function issueBrainKey(session, store, signer, priceIds = null) {
     status: "issued",
     key: signKey(payload, signer),
     plan,
+    display_name: PLANS[plan].display_name,
+    lid: payload.lid,
     download_url: PLANS[plan].download_url ?? null,
   };
 }

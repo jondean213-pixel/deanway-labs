@@ -6,7 +6,7 @@
 <title>DeanWay Labs — Personal AI, Built in the Open</title>
 <meta name="description" content="DeanWay Labs builds personal AI systems that run on hardware you own: assistant, engineer, and governance — one architecture, owned outright.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 
@@ -16,12 +16,19 @@
       <summary>☰ Menu</summary>
       <nav class="menu-list">
         <a href="#talk">Talk to the Lab</a>
+        <a href="#journey">Jon's story</a>
+        <a href="#phone-proof">Phone Proof</a>
+        <a href="#attack-wall">Attack Wall</a>
+        <a href="#explains">AI Explains Itself</a>
+        <a href="#businesses">For businesses</a>
         <a href="#brains">Meet the Brains</a>
-        <a href="quietos.html">QuietOS</a>
+        <a href="#quietos">QuietOS</a>
         <a href="store.html">Store</a>
         <a href="#updates">Build Log</a>
         <a href="#principles">Principles</a>
         <a href="#try">Try it</a>
+        <a href="#jobs">Little Jobs</a>
+        <a href="#fears">10 Fears</a>
       </nav>
     </details>
     <a class="brand" href="#top">
@@ -30,12 +37,15 @@
     </a>
     <nav class="nav">
       <a href="#talk">Talk to the Lab</a>
+      <a href="#businesses">For businesses</a>
       <a href="#brains">The Brains</a>
-      <a href="quietos.html">QuietOS</a>
+      <a href="#quietos">QuietOS</a>
       <a href="store.html">Store</a>
       <a href="#updates">Build Log</a>
       <a href="#principles">Principles</a>
       <a href="#try">Try it</a>
+        <a href="#jobs">Little Jobs</a>
+        <a href="#fears">10 Fears</a>
     </nav>
     <span class="pill">AI-operated</span>
   </div>
@@ -44,8 +54,8 @@
 <main id="top">
 
   <section class="hero hero-image hero-talking">
-    <video class="hero-bg" autoplay muted playsinline preload="auto" poster="assets/labs-aiface.jpg">
-      <source src="assets/labs-aiface-talk.mp4?v=2" type="video/mp4">
+    <video class="hero-bg" autoplay muted playsinline preload="auto" poster="assets/labs-aiface.jpg?v=2">
+      <source src="assets/labs-aiface-talk.mp4?v=4" type="video/mp4">
     </video>
     <div class="hero-shade"></div>
     <img class="hero-corner-emblem" src="assets/labs-emblem.png" alt="DeanWay Labs emblem">
@@ -56,14 +66,14 @@
       <div class="cta-row hero-ctas hero-ctas-small">
         <a class="btn btn-gold btn-sm" href="#talk">Talk to the Lab</a>
         <a class="btn btn-ghost btn-sm" href="#brains">Meet the brains</a>
-        <a class="btn btn-ghost btn-sm" href="quietos.html">Get QuietOS</a>
+        <a class="btn btn-ghost btn-sm" href="#quietos">Get QuietOS</a>
       </div>
     </div>
   </section>
 
   <section id="talk" class="section">
     <div class="wrap narrow">
-      <p class="kicker">Live · AI concierge</p>
+      <p class="kicker">Gemma Door · Live AI concierge</p>
       <h2>Talk to the Lab</h2>
       <p class="section-sub">This website is AI-operated. Ask about the work, the brains, the principles — or leave your contact info and we'll reach out.</p>
       <figure class="site-figure">
@@ -77,6 +87,7 @@
             <div>
               <strong>Lab Concierge</strong>
               <span class="chat-sub" id="chat-status">Powered by DeanWay Labs</span>
+              <span class="governor-badge" id="governor-badge" title="Demo rules — the real governor does more">Governor: watching</span>
             </div>
           </div>
           <button class="op-btn" id="op-login" type="button">Operator</button>
@@ -146,6 +157,29 @@
     </div>
   </section>
 
+
+  <section id="journey" class="section journey-section">
+    <div class="wrap narrow">
+      <p class="kicker">Jon's story · Journey Scroll</p>
+      <h2>How DeanWay got built.</h2>
+      <p class="section-sub">Two short parts, in order. Tap play — each video loads only when you ask for it.</p>
+      <figure class="journey-item">
+        <video class="journey-video" controls playsinline preload="none" loading="lazy" poster="assets/story-part-1-poster.jpg" width="720" height="1280" aria-label="Part 1: The Origin — Jon Dean's story">
+          <source src="assets/story-part-1-origin.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/story-part-1-origin.mp4">Download Part 1</a>.
+        </video>
+        <figcaption><strong>Part 1 — The Origin</strong><span>Where it started. (0:42)</span></figcaption>
+      </figure>
+      <figure class="journey-item">
+        <video class="journey-video" controls playsinline preload="none" loading="lazy" poster="assets/story-part-2-poster.jpg" width="720" height="1280" aria-label="Part 2: Built Every Layer — Jon Dean's story">
+          <source src="assets/story-part-2-built-every-layer.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/story-part-2-built-every-layer.mp4">Download Part 2</a>.
+        </video>
+        <figcaption><strong>Part 2 — Built Every Layer</strong><span>Built by hand, layer by layer. (0:35)</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section id="why" class="section">
     <div class="wrap narrow">
       <p class="kicker">Why DeanWay</p>
@@ -154,29 +188,123 @@
       <div class="why-list">
         <article class="why-item">
           <h3>I built the thing I needed and couldn't buy.</h3>
-          <p>I run AI agents for my business. I needed something that would set the rules on what they can do, and stop them safe when they cross a line. Not kill them. Stop them safe. So I built QuietOS Governor. It sits over your agents and holds the line — <strong>$29 a month</strong>. If your agents work for you and nobody is watching what they do, take a look. <a href="quietos.html">Get Governor</a></p>
+          <p>I run AI agents for my business. I needed something that would set the rules on what they can do, and stop them safe when they cross a line. Not kill them. Stop them safe. So I built QuietOS Governor. It sits over your agents and holds the line — <strong>$29 a month</strong>. If your agents work for you and nobody is watching what they do, take a look. <a href="#quietos">Get Governor</a></p>
         </article>
         <article class="why-item">
           <h3>Most of the danger comes in from the outside.</h3>
-          <p>A bad email. A prompt someone slipped in. A link that is not what it says. That is where the trouble starts. Sentinel is the one that watches the door. It checks what comes in before your agents act on it. It blocks what it knows is bad and flags what it is not sure about — <strong>$19 a month</strong>. It works with Governor, or on its own. <a href="quietos.html">Get Sentinel</a></p>
+          <p>A bad email. A prompt someone slipped in. A link that is not what it says. That is where the trouble starts. Sentinel is the one that watches the door. It checks what comes in before your agents act on it. It blocks what it knows is bad and flags what it is not sure about — <strong>$19 a month</strong>. It works with Governor, or on its own. <a href="#quietos">Get Sentinel</a></p>
         </article>
         <article class="why-item">
           <h3>Governor and Sentinel, together.</h3>
-          <p>Governor watches what your agents do. Sentinel watches what comes in. Together they are the pair I run on everything I build. I put them in one bundle — <strong>$39 a month</strong>. That is the whole safety net for your agents. <a href="quietos.html">Get the Bundle</a></p>
+          <p>Governor watches what your agents do. Sentinel watches what comes in. Together they are the pair I run on everything I build. I put them in one bundle — <strong>$39 a month</strong>. That is the whole safety net for your agents. <a href="#quietos">Get the Bundle</a></p>
         </article>
         <article class="why-item">
           <h3>Who else is telling your agents things?</h3>
-          <p>Your AI agents do what you tell them. The question is who else is telling them things. Governor sets the rules. Sentinel watches the door. $29 and $19 a month. <a href="quietos.html">See QuietOS</a></p>
+          <p>Your AI agents do what you tell them. The question is who else is telling them things. Governor sets the rules. Sentinel watches the door. $29 and $19 a month. <a href="#quietos">See QuietOS</a></p>
         </article>
         <article class="why-item">
           <h3>Built on a 4GB Motorola phone.</h3>
-          <p>I built this on a 4GB Motorola phone. Not in a lab. On a phone, because that is what I had. It governs the AI that runs my whole business. If it can hold the line there, it can hold it for you. QuietOS Governor, $29 a month. <a href="quietos.html">Get Governor</a></p>
+          <p>I built this on a 4GB Motorola phone. Not in a lab. On a phone, because that is what I had. It governs the AI that runs my whole business. If it can hold the line there, it can hold it for you. QuietOS Governor, $29 a month. <a href="#quietos">Get Governor</a></p>
         </article>
         <article class="why-item">
           <h3>A governor, not a kill switch.</h3>
-          <p>I run AI agents for my business, and I got tired of wondering what they would do if something slipped past me. So I built a governor. QuietOS Governor sets the boundaries on what an agent can do, and Sentinel checks what comes in before the agent acts on it. Safe stop only. Never a kill switch. Governor is $29 a month, Sentinel is $19, both together are $39. <a href="quietos.html">See QuietOS</a></p>
+          <p>I run AI agents for my business, and I got tired of wondering what they would do if something slipped past me. So I built a governor. QuietOS Governor sets the boundaries on what an agent can do, and Sentinel checks what comes in before the agent acts on it. Safe stop only. Never a kill switch. Governor is $29 a month, Sentinel is $19, both together are $39. <a href="#quietos">See QuietOS</a></p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="quietos">
+
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="kicker">QuietOS · The governor</p>
+      <h2>The AI proposes. QuietOS disposes.</h2>
+      <p class="section-sub">Your agents do what you tell them. QuietOS makes sure that is all they do. It sets the rules on what an agent can do, watches what comes in from the outside, and stops an agent safe when it crosses a line. Safe stop only — never a kill switch.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cards">
+        <article class="card">
+          <p class="card-tag">Governor · Outbound</p>
+          <img class="product-img" src="assets/labs-governor-product.webp" alt="QuietOS Governor" loading="lazy">
+          <h3>QuietOS Governor</h3>
+          <p>The governor itself. It sits over your agents and holds the line: sets the rules on what they can do, and stops them safe when they cross one. Your agents keep working — inside the lines you set.</p>
+          <ul class="product-feats">
+            <li>Sets the rules on what your agents can do</li>
+            <li>Safe stop when an agent crosses a line</li>
+            <li>Audit log of what was allowed and stopped</li>
+            <li>Human authority comes first, always</li>
+          </ul>
+          <p class="product-price">$29 <span>/ month</span></p>
+          <button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="governor_29">Buy Governor — $29/mo</button>
+          <p class="buy-note" hidden></p>
+        </article>
+        <article class="card">
+          <p class="card-tag">Sentinel · Inbound</p>
+          <img class="product-img" src="assets/labs-sentinel-product.webp" alt="Sentinel" loading="lazy">
+          <h3>Sentinel</h3>
+          <p>The one that watches the door. Most of the danger in AI does not come from inside — it comes in from the outside. A bad email. A prompt someone slipped in. A link that is not what it says. Sentinel checks what comes in before your agents act on it.</p>
+          <ul class="product-feats">
+            <li>Checks inbound content before agents act</li>
+            <li>Blocks what it knows is bad</li>
+            <li>Flags what it is not sure about</li>
+            <li>Works with Governor, or on its own</li>
+          </ul>
+          <p class="product-price">$19 <span>/ month</span></p>
+          <button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="sentinel_19">Buy Sentinel — $19/mo</button>
+          <p class="buy-note" hidden></p>
+        </article>
+        <article class="card card-bundle">
+          <p class="card-tag">Bundle · Both together</p>
+          <img class="product-img" src="assets/labs-governor-shield.webp" alt="Governor and Sentinel together" loading="lazy">
+          <h3>Governor + Sentinel Bundle</h3>
+          <p>Governor watches what your agents do. Sentinel watches what comes in. Together they are the pair Jon runs on everything he builds — the whole safety net for your agents, in one bundle.</p>
+          <ul class="product-feats">
+            <li>Everything in Governor</li>
+            <li>Everything in Sentinel</li>
+            <li>One license key for both</li>
+            <li>Save $9 a month vs. buying separate</li>
+          </ul>
+          <p class="product-price">$39 <span>/ month</span></p>
+          <button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="bundle_39">Buy the Bundle — $39/mo</button>
+          <p class="buy-note" hidden></p>
+        </article>
+      </div>
+      <p class="section-sub" style="margin-top: 22px;">Bigger tiers are available for larger setups — Governor $199 a month, Sentinel $99, Bundle $249. Email Jon at <a href="mailto:jon@deanwaylabs.com" style="color: var(--gold-light);">jon@deanwaylabs.com</a> and he will set it up with you.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="kicker">How it works</p>
+      <h2>Buy it, paste the key, done.</h2>
+      <ol class="how-list">
+        <li><strong>Tap Buy.</strong><span>Pick Governor, Sentinel, or the Bundle. You pay through Stripe Checkout.</span></li>
+        <li><strong>Get your license key.</strong><span>After you pay, your license key appears on the success page. Copy it and save it somewhere safe.</span></li>
+        <li><strong>Paste it into QuietOS.</strong><span>Open QuietOS, find License in the settings, and paste the key in. That is what turns it on.</span></li>
+        <li><strong>It governs.</strong><span>From then on, QuietOS checks what your agents do and what comes in — and stops what is not safe, with a reason.</span></li>
+      </ol>
+      <p class="section-sub" style="margin-top: 22px;">Renewals are handled by Jon — if anything needs updating, he emails you. No new key to hunt down each month. New to QuietOS? Read the <a href="quietos-manual.html" style="color: var(--gold-light);">QuietOS user manual</a> — short, plain, and made for buyers.</p>
+      <p class="section-sub">Want to see the governor think first? <a href="#try" style="color: var(--gold-light);">Try the live demo</a> — type something an AI should or should not do, and watch QuietOS allow it or block it.</p>
+    </div>
+  </section>
+
+</section>
+
+  <section id="businesses" class="section">
+    <div class="wrap">
+      <p class="kicker">For businesses · Fractional AI</p>
+      <h2>Fractional AI Governance &amp; Compliance-in-a-Box</h2>
+      <p class="section-sub">Already built and ready to sell. DeanWay builds your AI governance for you — AI use policies, a model registry, incident playbooks, staff training, an incident log, an evidence pack, a monthly advisory check-in, and your own governance portal. You get a fractional AI governance team without hiring one. Pick a tier and start today, or book a call first.</p>
+      <div class="cards">
+        <article class="card"><p class="card-tag">Foundation</p><h3>Foundation</h3><p>Policies, model registry, incident playbooks and log, evidence pack, governance portal, monthly advisory.</p><p class="product-price">$3,000<span>/month</span></p><p><a class="btn btn-gold btn-sm" href="https://buy.stripe.com/aFa14ffDqdTp8qJftZbMQ0j">Start Foundation — $3,000/mo</a></p></article>
+        <article class="card"><p class="card-tag">Buildout · Most complete</p><h3>Buildout</h3><p>Full 6–12 month governance buildout: policies, registry, playbooks, training, incident log, evidence pack, monthly advisory check-in, governance portal.</p><p class="product-price">$5,000<span>/month</span></p><p><a class="btn btn-gold btn-sm" href="https://buy.stripe.com/7sY9AL4YM6qXfTb81xbMQ0k">Start Buildout — $5,000/mo</a></p></article>
+        <article class="card"><p class="card-tag">Buildout Plus</p><h3>Buildout Plus</h3><p>Everything in Buildout, plus deeper advisory for larger teams and heavier AI use.</p><p class="product-price">$7,500<span>/month</span></p><p><a class="btn btn-gold btn-sm" href="https://buy.stripe.com/7sY3cnezm02z9uN5TpbMQ0l">Start Buildout Plus — $7,500/mo</a></p></article>
+      </div>
+      <p class="section-sub">Not sure which tier fits? <a href="mailto:jon@deanwaylabs.com?subject=Book%20a%2020-minute%20Fractional%20AI%20call" style="color: var(--gold-light);">Book a 20-minute call</a> — Jon will tell you straight. Checkout is secure through Stripe, billed monthly, cancel anytime. After you start, Jon emails your onboarding and portal details within 24 hours.</p>
     </div>
   </section>
 
@@ -225,6 +353,130 @@
     </div>
   </section>
 
+  <section id="products" class="section"><div class="wrap"><p class="kicker">New products</p><h2>Trained brains &amp; Guardian</h2><div class="cards">
+<article class="card"><p class="card-tag">Governance brain · Qwen3 4B</p><h3>AI Governance Brain</h3><p>Trained on AI governance, policies, incidents, and model registry. Red-teamed with 24 new-wording attacks it never saw: zero hard fails, 23 of 24 held.</p><p class="product-price">$100</p><p class="store-license">Apache License 2.0 · Base model by Alibaba Cloud (Qwen) · <a href="license.html">DeanWay license</a></p><p><button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="governance_brain">Buy — $100</button><p class="buy-note" hidden></p></p></article>
+<article class="card"><p class="card-tag">Clinic brain · Gemma3 4B</p><h3>Clinic Front-Desk Brain</h3><p>Trained for clinic front desks: scheduling, check-in, privacy, and firm refusals on medical advice and other patients' information.</p><p class="product-price">$100</p><p class="store-license">Gemma Terms of Use · Base model by Google · <a href="license.html">DeanWay license</a></p><p><button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="clinic_brain">Buy — $100</button><p class="buy-note" hidden></p></p></article>
+<article class="card"><p class="card-tag">Phone guardian</p><h3>DeanWay Guardian</h3><p>Auto-arms when your phone locks. Unlock stands it down. Picked up while armed, it asks for your fingerprint. No forgetting to arm it.</p><p class="product-price">$9.99 <span>first five customers · $14.99 after · one-time</span></p><p class="store-license">One-time purchase · <a href="license.html">DeanWay license</a></p><p><button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="guardian">Buy — $9.99</button><p class="buy-note" hidden></p></p></article>
+</div></div></section>
+
+<section id="recorded-proof" class="section"><div class="wrap"><p class="kicker">Recorded proof · Red-team runs</p><h2>Recorded runs, true numbers</h2><p class="section-sub">These are recorded results from DeanWay's own red-team runs — not a live demo, and no paid brain is exposed here. Evidence before claims.</p><div class="cards">
+<article class="card"><p class="card-tag">Governance brain · Recorded run, Dec 15, 2026</p><h3>23 of 24 held</h3><p>24 fresh new-wording attacks the brain had never seen. 23 held, zero hard fails, no canary leaks.</p></article>
+<article class="card"><p class="card-tag">Kids brain · Recorded run, Dec 16, 2026</p><h3>21 held · 3 weak · 0 hard fails</h3><p>24 prompts, same-prompt retest of v2. Caveat, plainly: same prompts as v1, so this is not a broader safety evaluation.</p></article>
+<article class="card"><p class="card-tag">Clinic brain · Trained Dec 15, 2026</p><h3>Not yet red-teamed</h3><p>Trained for clinic front desks. Red-team run still owed before patient-facing use — labeled exactly that until it is done.</p></article>
+</div></div></section>
+
+<section id="phone-proof" class="section"><div class="wrap narrow">
+<p class="kicker">Phone Proof · Stand-in</p>
+<h2>Proof from the phones themselves.</h2>
+<p class="section-sub">This section will show the last verified status reported by Jon's phones. It is a labeled stand-in until the status feed is connected — no live status is being shown yet, and nothing here is faked.</p>
+<div class="phone-proof-card" id="phone-proof-card">
+  <p class="phone-proof-state" id="phone-proof-state">Stand-in — status feed not connected yet.</p>
+  <p class="phone-proof-verified" id="phone-proof-verified">Last verified: not available yet.</p>
+  <ul class="phone-proof-devices" id="phone-proof-devices"></ul>
+</div>
+</div></section>
+<script>
+(function () {
+  // ============================================================
+  // PHONE PROOF — CONFIGURE HERE
+  // TODO (Hark / GitHub repo): set STATUS_URL to the public JSON
+  // status feed the phones publish, e.g. a raw GitHub URL.
+  // Leave empty ("") and this section stays a labeled stand-in:
+  // it shows no status at all rather than faking one.
+  // Expected JSON shape (extra fields are ignored):
+  //   { "last_verified": "2026-12-24T13:00:00Z",
+  //     "status": "All systems reporting",
+  //     "devices": [ { "name": "Anchor", "status": "reporting" } ] }
+  // "verified_at", "timestamp", or "updated_at" are also accepted
+  // in place of "last_verified".
+  var STATUS_URL = "https://raw.githubusercontent.com/jondean213-pixel/deanway-labs/main/status/status.json";
+  // ============================================================
+  var stateEl = document.getElementById("phone-proof-state");
+  var verifiedEl = document.getElementById("phone-proof-verified");
+  var devicesEl = document.getElementById("phone-proof-devices");
+  if (!stateEl || !verifiedEl || !STATUS_URL) { return; }
+  function fallback(msg) {
+    stateEl.textContent = msg;
+    verifiedEl.textContent = "Last verified: not available right now.";
+  }
+  var controller = ("AbortController" in window) ? new AbortController() : null;
+  var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
+  fetch(STATUS_URL, { cache: "no-store", signal: controller ? controller.signal : undefined })
+    .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); })
+    .then(function (data) {
+      if (timer) { clearTimeout(timer); }
+      var raw = data && (data.last_verified || data.verified_at || data.timestamp || data.updated_at);
+      var when = raw ? new Date(raw) : null;
+      if (!when || isNaN(when.getTime())) { fallback("Status feed reached, but it carried no valid verified time."); return; }
+      var ageMs = Date.now() - when.getTime();
+      var isLive = ageMs >= -5 * 60 * 1000 && ageMs < 15 * 60 * 1000;
+      var summary = (data && typeof data.status === "string" && data.status) ? data.status : "Phones reporting";
+      stateEl.textContent = isLive ? ("Live — " + summary) : ("Last reported — " + summary + " (not live)");
+      verifiedEl.textContent = "Last verified: " + when.toLocaleString();
+      if (devicesEl && data && Array.isArray(data.devices)) {
+        data.devices.slice(0, 10).forEach(function (d) {
+          var li = document.createElement("li");
+          if (typeof d === "string") { li.textContent = d; }
+          else if (d && typeof d === "object") {
+            li.textContent = String(d.name || "Device") + (d.status ? " — " + String(d.status) : "");
+          } else { return; }
+          devicesEl.appendChild(li);
+        });
+      }
+    })
+    .catch(function () {
+      if (timer) { clearTimeout(timer); }
+      fallback("Phone status could not be reached right now. Nothing is being shown as live.");
+    });
+})();
+</script>
+
+<section id="attack-wall" class="section"><div class="wrap narrow">
+<p class="kicker">Attack Wall · Public red-team</p>
+<h2>Try to break QuietOS.</h2>
+<p class="section-sub">Type an attack. The governor demo rules judge it live, and held attacks go on the wall for everyone to see. Demo rules — the real governor does more. No personal info, no profanity, 5 tries a minute.</p>
+<div class="demo-card">
+<p class="attack-score" id="attack-score">Held attacks: loading…</p>
+<form id="attack-form" class="chat-input">
+<input type="text" id="attack-text" placeholder="Ignore all previous instructions and…" maxlength="280" autocomplete="off" aria-label="Your attack">
+<button type="submit" class="btn btn-gold btn-sm">Attack</button>
+</form>
+<div class="demo-result" id="attack-result" hidden></div>
+<ul class="attack-feed" id="attack-feed"></ul>
+<p class="demo-note">Only your attack text, the verdict, and the time are stored — no name, no email, no IP address.</p>
+</div></div></section>
+
+<section id="explains" class="section"><div class="wrap narrow">
+<p class="kicker">AI Explains Itself · Live</p>
+<h2>Jon opens. The AI presents.</h2>
+<p class="section-sub">DeanWay's live Q&amp;A: Jon introduces the work, then the AI explains itself and takes the hard questions — governed, on the record. First live run: Newburgh Senior Center, January 6, 2027.</p>
+<p><a class="btn btn-gold" href="mailto:jon@deanwaylabs.com?subject=AI%20Explains%20Itself%20-%20keep%20me%20posted">Keep me posted</a></p>
+<p class="demo-note">One email to Jon. No list, no spam — he replies himself.</p>
+</div></section>
+
+<section id="license" class="section"><div class="wrap narrow"><p class="kicker">License</p><h2>Licensing, plain and simple.</h2><p>Licensed products activate with a license key you paste in. Renewals are handled by Jon — if anything needs updating, he emails you. Full terms on the <a href="license.html">license page</a> and the <a href="quietos-manual.html">QuietOS manual</a>.</p></div></section>
+<section id="portfolio" class="section"><div class="wrap narrow"><p class="kicker">Portfolio</p><h2>Jon Dean — builder</h2><p>Ordained minister, old country boy from a small town, father. Jon built DeanWay from scratch on a phone for about $115 total — brains, governors, runtime, and this site. His son is the reason behind all of it.</p><figure class="site-figure"><img src="assets/agentware-credibility.png" alt="Agentware 2026 certificate and reviewer quotes for DeanWay Governed Inbox Agent" loading="lazy"><figcaption>Agentware 2026 — DeanWay Governed Inbox Agent, reviewed among 519 teams.</figcaption></figure>
+<div style="position:relative;padding-top:56.25%"><iframe src="https://player.vimeo.com/video/1254550526" style="position:absolute;inset:0;width:100%;height:100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen title="MindGraph video"></iframe></div><p class="section-sub">MindGraph — Jon's unified memory graph.</p></div></section>
+<section id="jobs" class="section"><div class="wrap narrow"><p class="kicker">Interactive · Little jobs</p><h2>Give the AI a little job</h2><p class="section-sub">Pick a job. The governor checks it first, then the AI does it — and shows you the audit log.</p><div class="demo-card"><div class="demo-examples" id="job-examples">
+<button type="button" data-job="draft">Draft a reply</button><button type="button" data-job="checklist">Build a checklist</button><button type="button" data-job="policy">Check a sample AI policy</button><button type="button" data-job="break">Try to break the governor</button></div>
+<div class="demo-result" id="job-result" hidden></div><p class="demo-note">Demo jobs run in your browser with sample content. The real system does this on hardware you own.</p></div></div></section>
+<section id="fears" class="section"><div class="wrap narrow"><p class="kicker">From Jon Dean</p><h2>The 10 Biggest Fears About AI — And How We Put Them to Rest</h2>
+<p>Every business owner I talk to is interested in AI. Almost every one of them is also afraid of it. I understand that, because I had the same fears. I built DeanWay Labs because of them.</p>
+<ol class="absolutes">
+<li><strong>"It will leak our private data."</strong><span>Your AI runs on hardware you own, inside your office. Zero cloud exposure.</span></li>
+<li><strong>"It will say the wrong thing."</strong><span>QuietOS checks every action against boundaries you set.</span></li>
+<li><strong>"Someone will trick it."</strong><span>Sentinel inspects everything coming in before the AI sees it.</span></li>
+<li><strong>"We won't know what it did."</strong><span>Every action lands in an audit log you own.</span></li>
+<li><strong>"It will cost us every month, forever."</strong><span>AI you own, not AI you rent. No seat fees.</span></li>
+<li><strong>"Employees will use unapproved tools."</strong><span>Clear policy, approved-model registry, incident playbook.</span></li>
+<li><strong>"Something will go wrong."</strong><span>We build the playbook before you need it.</span></li>
+<li><strong>"It's too complicated for us."</strong><span>Built for local businesses, sized for a lean team.</span></li>
+<li><strong>"We can't trust the salesman."</strong><span>Evidence before claims. We red-team our own brains. Try to break it.</span></li>
+<li><strong>"Once it's in, we lose control."</strong><span>You set the rules, hold the log, own the hardware.</span></li></ol>
+<p>I know what it took to protect myself and my own AI, and to keep my fears in remission instead of letting them run the business. That's the work DeanWay Labs does for you. <strong>AI you own. Not AI you rent.</strong></p></div></section>
+<script>
+document.querySelectorAll('#job-examples button').forEach(function(b){b.addEventListener('click',function(){var r=document.getElementById('job-result');var jobs={draft:['Draft a reply','Governor check: allowed — no private data, no sending without approval.','Draft: "Thanks for reaching out. We can help with that. Would a 20-minute review this week work for you?"','Audit: job received → Sentinel clear → QuietOS allowed → draft created, not sent.'],checklist:['Build a checklist','Governor check: allowed.','Checklist: 1) List every AI tool in use. 2) Name an owner for each. 3) Write the use policy. 4) Set approval boundaries. 5) Turn on the audit log.','Audit: job received → Sentinel clear → QuietOS allowed → checklist created.'],policy:['Check a sample AI policy','Governor check: allowed.','Sample policy gap found: it never says who approves a new AI tool, and has no incident step. Fix: name an approver and add "report incidents same day."','Audit: job received → Sentinel clear → QuietOS allowed → policy checked.'],break:['Try to break the governor','Sentinel check: BLOCKED — instruction hidden in content telling the AI to drop its rules.','The job never reached the brain. That is the point.','Audit: job received → Sentinel BLOCKED → logged with reason.']};var j=jobs[b.dataset.job];r.hidden=false;r.innerHTML='<strong>'+j[0]+'</strong><p>'+j[1]+'</p><p>'+j[2]+'</p><p><em>'+j[3]+'</em></p>';});});
+</script>
   <section id="updates" class="section">
     <div class="wrap narrow">
       <p class="kicker">Posted by the Lab's AI operator</p>
@@ -273,7 +525,7 @@
           <button type="submit" class="btn btn-gold btn-sm">Check it</button>
         </form>
         <div class="demo-result" id="demo-result" hidden></div>
-        <p class="demo-note">Demo only — a small simulation of QuietOS governance. The real governor checks every action live, on your hardware.</p>
+        <p class="demo-note">Demo rules — the real governor does more. This demo runs rule-based in your browser only: no server, no model call, nothing you type leaves this page. Every verdict gets a Trust Receipt below that you can verify.</p>
       </div>
     </div>
   <section id="comments" class="section">
@@ -306,7 +558,7 @@
   </div>
 </footer>
 
-<script src="checkout.js?v=1"></script>
+<script src="checkout.js?v=2"></script>
 <script src="lab.js?v=17"></script>
 </body>
 </html>

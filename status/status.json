@@ -1,0 +1,8 @@
+{
+  "last_verified": "2026-12-24T13:52:00-06:00",
+  "status": "Phone bridge heartbeat received",
+  "source": "Heartbeat written by the Termux bridge on Jon's phone, relayed to this file by Hark",
+  "devices": [
+    { "name": "Termux bridge phone", "status": "heartbeat received" }
+  ]
+}

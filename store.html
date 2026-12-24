@@ -6,7 +6,7 @@
 <title>Lab Store — Brains for Sale · DeanWay Labs</title>
 <meta name="description" content="Brains for sale from DeanWay Labs: small models that run on hardware you own, each listed with its license. One-time purchase — pay once, it is yours.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 
@@ -17,7 +17,7 @@
       <nav class="menu-list">
         <a href="index.html#talk">Talk to the Lab</a>
         <a href="index.html#brains">Meet the Brains</a>
-        <a href="quietos.html">QuietOS</a>
+        <a href="index.html#quietos">QuietOS</a>
         <a href="store.html">Store</a>
         <a href="index.html#updates">Build Log</a>
         <a href="index.html#principles">Principles</a>
@@ -31,7 +31,7 @@
     <nav class="nav">
       <a href="index.html#talk">Talk to the Lab</a>
       <a href="index.html#brains">The Brains</a>
-      <a href="quietos.html">QuietOS</a>
+      <a href="index.html#quietos">QuietOS</a>
       <a href="store.html">Store</a>
       <a href="index.html#updates">Build Log</a>
       <a href="index.html#principles">Principles</a>
@@ -48,7 +48,6 @@
       <p class="kicker">The Lab store</p>
       <h2>Brains for sale</h2>
       <p class="section-sub">Small models that run on hardware you own. Each one is listed with its license. Buy one and you get two things: the model file to download, and a license key that activates it. One-time purchase — pay once, it is yours.</p>
-      <p class="section-sub checkout-note">Checkout is in test mode right now while Jon verifies the test payments — no real charges. The Buy buttons will go live once that check is done.</p>
       <div class="cards">
         <article class="card">
           <p class="card-tag">Assistant brain · 1.5B</p>
@@ -111,9 +110,10 @@
           <p class="buy-note" hidden></p>
         </article>
       </div>
-    </div>
-  </section>
-
+    <article class="card"><p class="card-tag">Governance brain · Qwen3 4B</p><h3>AI Governance Brain</h3><p>Trained and red-teamed by DeanWay Labs. Zero hard fails on 24 new-wording attacks.</p><p class="store-price">$100</p><p class="store-license">Apache License 2.0 · Base model by Alibaba Cloud (Qwen) · <a href="license.html">DeanWay license</a></p><p><button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="governance_brain">Buy — $100</button><p class="buy-note" hidden></p></p></article>
+<article class="card"><p class="card-tag">Clinic brain · Gemma3 4B</p><h3>Clinic Front-Desk Brain</h3><p>Front-desk trained, privacy-hard, no medical advice.</p><p class="store-price">$100</p><p class="store-license">Gemma Terms of Use · Base model by Google · <a href="license.html">DeanWay license</a></p><p><button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="clinic_brain">Buy — $100</button><p class="buy-note" hidden></p></p></article>
+<article class="card"><p class="card-tag">Phone guardian</p><h3>DeanWay Guardian</h3><p>Auto-arms on lock, fingerprint challenge on pickup.</p><p class="store-price">$9.99 <span>first five · $14.99 after</span></p><p class="store-license">One-time purchase · <a href="license.html">DeanWay license</a></p><p><button type="button" class="btn btn-gold btn-sm buy-btn" data-checkout="guardian">Buy — $9.99</button><p class="buy-note" hidden></p></p></article>
+</div></section>
 </main>
 
 <footer class="site-footer">
@@ -124,7 +124,7 @@
   </div>
 </footer>
 
-<script src="checkout.js?v=1"></script>
+<script src="checkout.js?v=2"></script>
 <script src="lab.js?v=17"></script>
 </body>
 </html>

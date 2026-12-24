@@ -1,5 +1,7 @@
 [build]
   functions = "netlify/functions"
+  # Skip a Netlify build when a commit only changes status/ (Phone Proof feed).
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)status'"
 
 # License API rewrites: /api/license/* -> the license functions.
 [[redirects]]
